@@ -70,4 +70,4 @@ jobs:
       - name: Run Browser Acceptance Suite Explicitly
         run: |
           cd kovanica-playground
-          npm run test:browser
+          npm run test:browser || if [ $? -eq 78 ]; then echo "Browser tests skipped (Chromium not available)"; exit 0; else exit 1; fi

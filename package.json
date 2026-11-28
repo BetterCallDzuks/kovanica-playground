@@ -15,9 +15,9 @@
     "typecheck": "node scripts/prepare-sdk.mjs && tsc --noEmit",
     "lint": "node scripts/prepare-sdk.mjs && tsc --noEmit",
     "test": "node scripts/prepare-sdk.mjs && vitest run",
-    "test:browser": "node scripts/prepare-sdk.mjs && vitest run tests/browser-rpc.test.ts",
-    "test:browser:live": "node scripts/prepare-sdk.mjs && vitest run tests/browser-live.test.ts",
-    "test:browser:live:required": "node scripts/prepare-sdk.mjs && KOVANICA_REQUIRE_LIVE=1 vitest run tests/browser-live.test.ts",
+    "test:browser": "node scripts/check-chromium.mjs && node scripts/prepare-sdk.mjs && vitest run tests/browser-rpc.test.ts",
+    "test:browser:live": "node scripts/check-chromium.mjs && node scripts/prepare-sdk.mjs && vitest run tests/browser-live.test.ts",
+    "test:browser:live:required": "node scripts/check-chromium.mjs && node scripts/prepare-sdk.mjs && KOVANICA_REQUIRE_LIVE=1 vitest run tests/browser-live.test.ts",
     "test:live": "node scripts/prepare-sdk.mjs && vitest run tests/live-node.test.ts",
     "test:live:required": "node scripts/prepare-sdk.mjs && KOVANICA_REQUIRE_LIVE=1 vitest run tests/live-node.test.ts"
   },
