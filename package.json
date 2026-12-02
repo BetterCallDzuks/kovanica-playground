@@ -5,7 +5,7 @@
   "type": "module",
   "kovanicaSdk": {
     "repository": "https://github.com/BetterCallDzuks/kovanica-sdk",
-    "testedRevision": "dbffb2509137d96d898e9edadb90ddc1d7ec6c63"
+    "testedRevision": "44221f6d755e3b862d6f0faa93567fe93bc9613a"
   },
   "scripts": {
     "prepare:sdk": "node scripts/prepare-sdk.mjs",

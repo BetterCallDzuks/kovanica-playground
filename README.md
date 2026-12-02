@@ -58,18 +58,18 @@ Kovanica Playground reflects the established Kovanica design system:
 
 ## Tested SDK Revision & Immutable Resolution
 
-`kovanica-playground` consumes `kovanica-sdk` at the pinned, immutable git revision [`dbffb2509137d96d898e9edadb90ddc1d7ec6c63`](https://github.com/BetterCallDzuks/kovanica-sdk/commit/dbffb2509137d96d898e9edadb90ddc1d7ec6c63):
+`kovanica-playground` consumes `kovanica-sdk` at the pinned, immutable git revision [`44221f6d755e3b862d6f0faa93567fe93bc9613a`](https://github.com/BetterCallDzuks/kovanica-sdk/commit/44221f6d755e3b862d6f0faa93567fe93bc9613a):
 
-- **Manifest Metadata (`package.json`):** Recorded in `kovanicaSdk.testedRevision` (`dbffb2509137d96d898e9edadb90ddc1d7ec6c63`) and linked via `"kovanica-sdk": "file:../kovanica-sdk"` in `package.json` and `package-lock.json`.
-- **Automated Verification (`scripts/prepare-sdk.mjs`):** Running `npm run prepare:sdk` (also invoked automatically during `npm run build`) verifies that `../kovanica-sdk` exists, is checked out at the exact pinned 40-character SHA `dbffb2509137d96d898e9edadb90ddc1d7ec6c63` (never following a moving `main`), and has compiled `dist/index.js`. If `../kovanica-sdk` is on a different branch or dirty, it materializes the pinned revision into `node_modules/kovanica-sdk` from an isolated worktree without modifying the sibling checkout.
-- **CI Enforcement (`.github/workflows/ci.yml` & `tests/methods.test.ts`):** GitHub Actions explicitly checks out `BetterCallDzuks/kovanica-sdk` at `ref: dbffb2509137d96d898e9edadb90ddc1d7ec6c63`, and unit tests assert that `package.json`, `.github/workflows/ci.yml`, and the resolved `node_modules/kovanica-sdk` match this SHA.
+- **Manifest Metadata (`package.json`):** Recorded in `kovanicaSdk.testedRevision` (`44221f6d755e3b862d6f0faa93567fe93bc9613a`) and linked via `"kovanica-sdk": "file:../kovanica-sdk"` in `package.json` and `package-lock.json`.
+- **Automated Verification (`scripts/prepare-sdk.mjs`):** Running `npm run prepare:sdk` (also invoked automatically during `npm run build`) verifies that `../kovanica-sdk` exists, is checked out at the exact pinned 40-character SHA `44221f6d755e3b862d6f0faa93567fe93bc9613a` (never following a moving `main`), and has compiled `dist/index.js`. If `../kovanica-sdk` is on a different branch or dirty, it materializes the pinned revision into `node_modules/kovanica-sdk` from an isolated worktree without modifying the sibling checkout.
+- **CI Enforcement (`.github/workflows/ci.yml` & `tests/methods.test.ts`):** GitHub Actions explicitly checks out `BetterCallDzuks/kovanica-sdk` at `ref: 44221f6d755e3b862d6f0faa93567fe93bc9613a`, and unit tests assert that `package.json`, `.github/workflows/ci.yml`, and the resolved `node_modules/kovanica-sdk` match this SHA.
 
 ---
 
 ## Local Integration & Build Workflow
 
 ```bash
-# 1. Verify/clone and build ../kovanica-sdk at pinned SHA dbffb2509137d96d898e9edadb90ddc1d7ec6c63
+# 1. Verify/clone and build ../kovanica-sdk at pinned SHA 44221f6d755e3b862d6f0faa93567fe93bc9613a
 npm run prepare:sdk
 
 # 2. Install playground dependencies cleanly from lockfile
@@ -143,7 +143,7 @@ In CI or isolated environments, the SDK is checked out at the exact pinned revis
 ```bash
 git clone https://github.com/BetterCallDzuks/kovanica-sdk.git
 cd kovanica-sdk
-git checkout dbffb2509137d96d898e9edadb90ddc1d7ec6c63
+git checkout 44221f6d755e3b862d6f0faa93567fe93bc9613a
 npm ci
 npm run build
 
