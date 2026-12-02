@@ -130,9 +130,9 @@ npm run test:browser:live:required
 
 ---
 
-## Chain-ID Inventory
+## Canonical Chain Registry
 
-See [`docs/chain-id-inventory.md`](docs/chain-id-inventory.md) for the complete inventory of canonical chain-ID definitions (`1` Mainnet with frozen network tag `1-f35df34c92001436`, `2` Testnet with frozen network tag `2-24cdb5fadd98b207`, and `3` Devnet) across `kovanica-playground`, `kovanica-sdk`, and L1.
+Canonical chain IDs across `kovanica-playground`, `kovanica-sdk`, and `kovanica-l1`: `1` Mainnet (frozen network tag `1-f35df34c92001436`), `2` Testnet (frozen network tag `2-24cdb5fadd98b207`), and `3` Devnet (legacy `1337` retired).
 
 ---
 
