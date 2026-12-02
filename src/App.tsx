@@ -69,7 +69,11 @@ export type SyncBadgeState = "synced" | "catching-up" | "unknown" | "connection-
 export default function App() {
   // Target Network & Endpoint
   const [selectedChainId, setSelectedChainId] = useState<number>(CHAIN_IDS.TESTNET);
-  const [rpcUrl, setRpcUrl] = useState<string>("http://127.0.0.1:8545/rpc");
+  const [rpcUrl, setRpcUrl] = useState<string>(
+    (
+      (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_KOVANICA_RPC_URL ?? ""
+    ).trim() || "http://127.0.0.1:8545/rpc",
+  );
   const [mainTab, setMainTab] = useState<"rpc" | "wallet" | "ws" | "studio" | "stealth">("rpc");
   const [connectedNodeChainId, setConnectedNodeChainId] = useState<number | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus | null>(null);
