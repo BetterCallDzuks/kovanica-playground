@@ -2153,7 +2153,7 @@ describe("Ecosystem HD Wallet & Wasmi Contract Interoperability (PRO-53, PRO-48)
             status: 200,
             headers: {
               "content-type": "application/json",
-              "X-Kovanica-Network-Tag": "2-24cdb5fadd98b207",
+              "X-Kovanica-Network-Tag": "2-cacc3b6fc60b798b",
               "X-Kovanica-Rpc-Version": "1.0.0",
               "X-Kovanica-Chain-Id": "2",
             },
@@ -2173,7 +2173,7 @@ describe("Ecosystem HD Wallet & Wasmi Contract Interoperability (PRO-53, PRO-48)
         expect(summary.feeRate).toBe("25");
         expect(summary.headerChainId).toBe("2");
         expect(summary.batchSupported).toBe(true);
-        expect(summary.networkTag).toBe("2-24cdb5fadd98b207");
+        expect(summary.networkTag).toBe("2-cacc3b6fc60b798b");
         expect(summary.rpcVersion).toBe("1.0.0");
         expect(summary.canonicalTagMatch).toBe(true);
         expect(summary.latencyMs).toBe(37);
@@ -2181,7 +2181,7 @@ describe("Ecosystem HD Wallet & Wasmi Contract Interoperability (PRO-53, PRO-48)
 
         // Must be cleanly JSON-serializable without custom bigint replacer
         const serialized = JSON.stringify(summary);
-        expect(serialized).toContain('"networkTag":"2-24cdb5fadd98b207"');
+        expect(serialized).toContain('"networkTag":"2-cacc3b6fc60b798b"');
         expect(serialized).toContain('"blockHeight":"100"');
 
         // Mismatched canonical network tag fails closed
@@ -2554,7 +2554,7 @@ describe("Ecosystem HD Wallet & Wasmi Contract Interoperability (PRO-53, PRO-48)
         expect(wrapped.encoded.startsWith(AIRGAP_ENVELOPE_PREFIX)).toBe(true);
         expect(wrapped.envelope.version).toBe(1);
         expect(wrapped.envelope.chainId).toBe(CHAIN_IDS.TESTNET);
-        expect(wrapped.envelope.networkTag).toBe("2-24cdb5fadd98b207");
+        expect(wrapped.envelope.networkTag).toBe("2-cacc3b6fc60b798b");
         expect(wrapped.envelope.kind).toBe("transfer");
         expect(wrapped.envelope.rawTxHex).toBe(`0x${signedTransfer.rawTxHex}`);
         expect(wrapped.envelope.checksumHex).toMatch(/^[0-9a-f]{16}$/);

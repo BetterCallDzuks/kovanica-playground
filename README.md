@@ -22,7 +22,7 @@ Kovanica Playground reflects the established Kovanica design system:
 ## Features
 
 1. **Network & Endpoint Selector & Ecosystem Switcher:**
-   - Choose between the canonical Kovanica networks: Mainnet (`1`, official network tag `1-f35df34c92001436`), Testnet (`2`, official network tag `2-24cdb5fadd98b207`), and Devnet (`3`).
+   - Choose between the canonical Kovanica networks: Mainnet (`1`, official network tag `1-9b919beb41437b4e`), Testnet (`2`, official network tag `2-cacc3b6fc60b798b`), and Devnet (`3`).
    - Configurable RPC URL (defaults to local loopback node `http://127.0.0.1:8545/rpc`) with 1-click presets (`Testnet RPC` -> `https://rpc-testnet.kovanica.online/rpc`, `Mainnet RPC (Read-Only)` -> `https://rpc.kovanica.online/rpc`, and `Local 127.0.0.1:8545` -> `http://127.0.0.1:8545/rpc`).
    - Header and footer **Ecosystem Switcher** linking to `kovanica.online`, `testnet.kovanica.online`, Explorer, Wallet, Swap & Pools, RWA, and Docs.
    - **Chain Mismatch Warning:** Alerts the developer immediately if the connected node reports a Chain ID that does not match the active target network.
@@ -132,7 +132,7 @@ npm run test:browser:live:required
 
 ## Canonical Chain Registry
 
-Canonical chain IDs across `kovanica-playground`, `kovanica-sdk`, and `kovanica-l1`: `1` Mainnet (frozen network tag `1-f35df34c92001436`), `2` Testnet (frozen network tag `2-24cdb5fadd98b207`), and `3` Devnet (legacy `1337` retired).
+Canonical chain IDs across `kovanica-playground`, `kovanica-sdk`, and `kovanica-l1`: `1` Mainnet (frozen network tag `1-9b919beb41437b4e`), `2` Testnet (frozen network tag `2-cacc3b6fc60b798b`), and `3` Devnet (legacy `1337` retired).
 
 ---
 
