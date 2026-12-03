@@ -453,7 +453,7 @@ export default function App() {
     return ALLOWLISTED_METHODS.filter((m) => m.category === selectedCategory);
   }, [selectedCategory]);
 
-  const categories = ["All", "Chain", "Account", "Transaction", "Staking", "Diagnostics", "Mining & DAG"];
+  const categories = ["All", "Chain", "Account", "Transaction", "Diagnostics", "Mining & DAG"];
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);

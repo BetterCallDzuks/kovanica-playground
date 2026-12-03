@@ -139,7 +139,7 @@ describe("Immutable SDK Pin & Traceability", () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
     const pinnedSha = pkg?.kovanicaSdk?.testedRevision;
 
-    expect(pinnedSha).toBe("44221f6d755e3b862d6f0faa93567fe93bc9613a");
+    expect(pinnedSha).toBe("16551b052e85db22bcefdc69a4ebe03cc7f22f29");
     expect(pinnedSha).toMatch(/^[0-9a-f]{40}$/);
 
     const ciWorkflow = fs.readFileSync(path.join(rootDir, ".github/workflows/ci.yml"), "utf8");
@@ -395,15 +395,15 @@ describe("Playground Allowlisted Methods", () => {
     expect(methodNames).toContain("kovanica_getTransactionReceipt");
     expect(methodNames).toContain("kovanica_getPendingTransactions");
     expect(methodNames).toContain("kovanica_estimateFee");
-    expect(methodNames).toContain("kovanica_getValidators");
-    expect(methodNames).toContain("kovanica_getStake");
-    expect(methodNames).toContain("kovanica_getRewards");
-    expect(methodNames).toContain("kovanica_getLeaderSchedule");
     expect(methodNames).toContain("kovanica_syncStatus");
     expect(methodNames).toContain("kovanica_getMiningInfo");
     expect(methodNames).toContain("kovanica_getDagTips");
 
-    // Strictly excludes write or sensitive methods
+    // Strictly excludes write, sensitive, or obsolete staking methods
+    expect(methodNames).not.toContain("kovanica_getValidators");
+    expect(methodNames).not.toContain("kovanica_getStake");
+    expect(methodNames).not.toContain("kovanica_getRewards");
+    expect(methodNames).not.toContain("kovanica_getLeaderSchedule");
     expect(methodNames).not.toContain("kovanica_sendRawTransaction");
     expect(methodNames).not.toContain("kovanica_submitWork");
     expect(methodNames).not.toContain("kovanica_getWork");
