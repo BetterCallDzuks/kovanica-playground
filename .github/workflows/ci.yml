@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: BetterCallDzuks/kovanica-sdk
-          ref: 16551b052e85db22bcefdc69a4ebe03cc7f22f29
+          ref: cdbf8d6a0a1a98711c961513bd0222516f338a6f
           path: kovanica-sdk
 
       - name: Use Node.js ${{ matrix.node-version }}
