@@ -444,7 +444,7 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
         }
         throw {
           code: -32601,
-          message: `Method not found: ${method} is not supported on Mysticeti chain`,
+          message: `Method not found: ${method} is not supported on this node`,
         };
       });
 
@@ -460,7 +460,7 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
       const rpcErrorHeading = page.getByText("RPC Error", { exact: true });
       await expectVisible(rpcErrorHeading);
       await expectVisible(
-        page.locator("text=Method not found: kovanica_getMiningInfo is not supported on Mysticeti chain"),
+        page.locator("text=Method not found: kovanica_getMiningInfo is not supported on this node"),
       );
     } finally {
       await page.close();
@@ -810,10 +810,6 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
           // 450018999000000 atoms = 450018.999 KVNC
           return "0x1994a3693dbc0";
         }
-        if (method === "kovanica_getRewards") {
-          // 2500000000 atoms = 2.5 KVNC
-          return "0x9502f900";
-        }
         throw { code: -32601, message: "Method not found" };
       });
 
@@ -855,18 +851,7 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
       await expectContainsText(balancePre, '"kvnc": "450018.999 KVNC"');
       await expectContainsText(balancePre, '"hex_quantity": "0x1994a3693dbc0"');
 
-      // 3. Executed rewards call via Method Explorer
-      await methodSelect.selectOption("kovanica_getRewards");
-      await addressInput.fill(testAddress);
-      await executeBtn.click();
-
-      const rewardsPre = page.locator("pre").filter({ hasText: "2.5 KVNC" });
-      await expectVisible(rewardsPre);
-      await expectContainsText(rewardsPre, '"rewards_atoms": "2500000000"');
-      await expectContainsText(rewardsPre, '"rewards_kvnc": "2.5 KVNC"');
-      await expectContainsText(rewardsPre, '"hex_quantity": "0x9502f900"');
-
-      // 4. Verify KVNC copy and absence of KUNA
+      // 3. Verify KVNC copy and absence of KUNA
       const footerLabel = page.locator('[data-testid="footer-currency-label"]');
       await expectContainsText(footerLabel, "KVNC (9 decimals)");
       expect(await page.locator("body").textContent()).not.toContain("KUNA");
@@ -1107,8 +1092,8 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
       await page.getByRole("button", { name: "Execute Call" }).click();
       await expectVisible(page.getByRole("button", { name: "Cancel" }));
 
-      // Switch method to kovanica_getValidators while kovanica_blockNumber is in-flight
-      await page.locator("#rpc-method-select").selectOption("kovanica_getValidators");
+      // Switch method to kovanica_getDagTips while kovanica_blockNumber is in-flight
+      await page.locator("#rpc-method-select").selectOption("kovanica_getDagTips");
 
       // Loading state must immediately reset
       await expectNotVisible(page.getByRole("button", { name: "Cancel" }));
@@ -1270,12 +1255,11 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
   });
 
   // =========================================================================
-  // Scenario C6: Failure Non-Conversion & Clean Recovery for Balances/Rewards
+  // Scenario C6: Failure Non-Conversion & Clean Recovery for Balances
   // =========================================================================
-  it("proves failures on getBalance and getRewards never convert to zero balance/rewards, recovers cleanly across failure modes, and preserves legitimate zero", async () => {
+  it("proves failures on getBalance never convert to zero balance, recovers cleanly across failure modes, and preserves legitimate zero", async () => {
     const page = await newTestPage();
     let balanceMode: "transport-500" | "rpc-error" | "legitimate-zero" | "nonzero-recovered" = "transport-500";
-    let rewardsMode: "transport-500" | "legitimate-zero" | "nonzero-recovered" = "transport-500";
     const testAddress = "kvnc8d4z00xwk6jz6c4r4rgz5mcdwdjny9thrh3y8f36cpy2rz6emg54rufktdag";
 
     try {
@@ -1311,24 +1295,6 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
           }
           if (balanceMode === "nonzero-recovered") {
             return "0x1994a3693dbc0"; // 450018999000000 atoms
-          }
-        }
-
-        if (method === "kovanica_getRewards") {
-          if (rewardsMode === "transport-500") {
-            throw {
-              rawFulfill: {
-                status: 500,
-                contentType: "text/plain",
-                body: "Internal Server Error",
-              },
-            };
-          }
-          if (rewardsMode === "legitimate-zero") {
-            return "0x0";
-          }
-          if (rewardsMode === "nonzero-recovered") {
-            return "0x9502f900"; // 2500000000 atoms (2.5 KVNC)
           }
         }
 
@@ -1378,31 +1344,6 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
       const balanceRecoveredPre = page.locator("pre").filter({ hasText: "450018999000000" });
       await expectVisible(balanceRecoveredPre);
       await expectContainsText(balanceRecoveredPre, '"kvnc": "450018.999 KVNC"');
-
-      // 2. Select kovanica_getRewards
-      await methodSelect.selectOption("kovanica_getRewards");
-      await addressInput.fill(testAddress);
-
-      // Transport failure does not become zero rewards
-      rewardsMode = "transport-500";
-      await executeBtn.click();
-      await expectVisible(page.getByText("RPC Error", { exact: true }));
-      expect(await responseContainer.innerText()).not.toContain('"rewards_atoms": "0"');
-
-      // Legitimate zero rewards
-      rewardsMode = "legitimate-zero";
-      await executeBtn.click();
-      await expectNotVisible(page.getByText("RPC Error", { exact: true }));
-      const rewardsZeroPre = page.locator("pre").filter({ hasText: '"rewards_atoms": "0"' });
-      await expectVisible(rewardsZeroPre);
-      await expectContainsText(rewardsZeroPre, '"rewards_kvnc": "0 KVNC"');
-
-      // Clean recovery to non-zero rewards
-      rewardsMode = "nonzero-recovered";
-      await executeBtn.click();
-      const rewardsRecoveredPre = page.locator("pre").filter({ hasText: "2500000000" });
-      await expectVisible(rewardsRecoveredPre);
-      await expectContainsText(rewardsRecoveredPre, '"rewards_kvnc": "2.5 KVNC"');
     } finally {
       await page.close();
     }
@@ -1451,10 +1392,6 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
           // Author balance remains at exact unrewarded genesis liquid baseline: 450_000_000_000_000 atoms (450,000 KVNC)
           return "0x19945ca262000";
         }
-        if (method === "kovanica_getRewards") {
-          // Author has 0 cumulative rewards
-          return "0x0";
-        }
         throw { code: -32601, message: "Method not found" };
       });
 
@@ -1488,15 +1425,7 @@ describe("Browser RPC Acceptance & Diagnostics UI (Headless Chromium)", { timeou
       await expectVisible(balancePre);
       await expectContainsText(balancePre, '"kvnc": "450000 KVNC"');
 
-      // 5. Author rewards is 0
-      await methodSelect.selectOption("kovanica_getRewards");
-      await page.locator("#param-input-address").fill(testAuthor);
-      await executeBtn.click();
-      const rewardsPre = page.locator("pre").filter({ hasText: '"rewards_atoms": "0"' });
-      await expectVisible(rewardsPre);
-      await expectContainsText(rewardsPre, '"rewards_kvnc": "0 KVNC"');
-
-      // 6. Prove execution assertion:
+      // 5. Prove execution assertion:
       // Author balance (450000000000000 atoms) DOES NOT strictly exceed the genesis baseline (450000000000000 atoms).
       // Thus, nonzero height alone (height=5) does NOT constitute executed-balance/reward acceptance!
       const baseline = 450_000_000_000_000n;

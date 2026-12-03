@@ -4,7 +4,7 @@ A lightweight, accessible developer console and read-only JSON-RPC explorer for 
 
 > [!IMPORTANT]
 > **Developer Console Boundaries:**
-> - This is a specialized developer console and RPC explorer, **not** a replacement for `kovanica-web`'s block explorer, staking UI, or wallet application.
+> - This is a specialized developer console and RPC explorer, **not** a replacement for `kovanica-web`'s block explorer or wallet application.
 > - **Zero Private Key Handling:** This console does not import seed phrases, hold keys, sign transactions, claim faucet tokens, or submit mining solutions.
 > - **Direct Browser Connectivity:** All RPC requests are dispatched directly from your browser without an intermediary server-side proxy.
 
@@ -29,7 +29,7 @@ Kovanica Playground reflects the established Kovanica design system:
    - **Honest Connectivity Diagnostics:** Surfaces detailed connection failure diagnostics explaining possible root causes (node offline, port closed, network unreachable, CORS) without falsely claiming CORS is confirmed without evidence.
 
 2. **Allowlisted Read-Only RPC Method Explorer:**
-   - Category filtering across Chain, Account, Transaction, Staking, Diagnostics, and Mining.
+   - Category filtering across Chain, Account, Transaction, Diagnostics, and Mining.
    - Dynamic parameter forms with live chain-aware validation (enforcing canonical 64-character PRO-21 base32 address format `kvnc...dag` strictly on Mainnet (1) and Testnet (2), while allowing legacy hex on Devnet (3)).
    - Formatted request payload, response payload, and millisecond execution timer.
    - Cancellation support via `AbortController`.

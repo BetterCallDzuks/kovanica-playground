@@ -18,7 +18,7 @@ export interface MethodParam {
 
 export interface MethodDefinition {
   method: string;
-  category: "Chain" | "Account" | "Transaction" | "Staking" | "Diagnostics" | "Mining & DAG";
+  category: "Chain" | "Account" | "Transaction" | "Diagnostics" | "Mining & DAG";
   description: string;
   params: MethodParam[];
   execute: (
@@ -293,80 +293,6 @@ export const ALLOWLISTED_METHODS: MethodDefinition[] = [
     ],
     execute: async (client, params, options) => {
       return client.getSessionKey(params.owner, params.sessionPubkey, options);
-    },
-  },
-  {
-    method: "kovanica_getValidators",
-    category: "Staking",
-    description: "Returns all registered validators, active status, and bonded stakes. Legacy (Mysticeti) chain 3 only; hybrid chains 1 & 2 reject with -32600 (L1 #272).",
-    params: [],
-    execute: async (client, _params, options) => {
-      return client.getValidators(options);
-    },
-  },
-  {
-    method: "kovanica_getStake",
-    category: "Staking",
-    description: "Returns the bonded validator stake for a specific address in atoms and KVNC. Legacy (Mysticeti) chain 3 only; hybrid chains 1 & 2 reject with -32600 (L1 #272).",
-    params: [
-      {
-        name: "address",
-        label: "Validator Address",
-        type: "address",
-        required: true,
-        placeholder: "kvnc...dag",
-      },
-    ],
-    execute: async (client, params, options) => {
-      const stake = await client.getStake(params.address, options);
-      return {
-        stake_atoms: stake.toString(),
-        stake_kvnc: `${formatKvnc(stake)} KVNC`,
-        hex_quantity: `0x${stake.toString(16)}`,
-      };
-    },
-  },
-  {
-    method: "kovanica_getRewards",
-    category: "Staking",
-    description: "Returns cumulative earned rewards for an address in atoms and KVNC.",
-    params: [
-      {
-        name: "address",
-        label: "Account Address",
-        type: "address",
-        required: true,
-        placeholder: "kvnc...dag",
-      },
-    ],
-    execute: async (client, params, options) => {
-      const rewards = await client.getRewards(params.address, options);
-      return {
-        rewards_atoms: rewards.toString(),
-        rewards_kvnc: `${formatKvnc(rewards)} KVNC`,
-        hex_quantity: `0x${rewards.toString(16)}`,
-      };
-    },
-  },
-  {
-    method: "kovanica_getLeaderSchedule",
-    category: "Staking",
-    description: "Returns upcoming leader slots schedule. Legacy (Mysticeti) chain 3 only; hybrid chains 1 & 2 reject with -32600 (L1 #272).",
-    params: [
-      {
-        name: "count",
-        label: "Number of Rounds",
-        type: "number",
-        defaultValue: 16,
-        placeholder: "16",
-        description: "Number of rounds to project (max 1024).",
-      },
-    ],
-    execute: async (client, params, options) => {
-      return client.getLeaderSchedule(
-        params.count ? Number(params.count) : 16,
-        options,
-      );
     },
   },
   {

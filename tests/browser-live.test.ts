@@ -7,7 +7,6 @@ import {
   getEffectiveRpcUrl,
   isRequiredLiveMode,
 } from "./helpers/rpc-readiness";
-import { KovanicaClient } from "kovanica-sdk";
 
 const LIVE_RPC_URL = getEffectiveRpcUrl();
 const REQUIRED_LIVE = isRequiredLiveMode();
@@ -142,22 +141,11 @@ describe("Browser Live RPC Node Acceptance (Real Headless Chromium)", { timeout:
       return;
     }
 
-    // Resolve an account address for executed balance & reward assertions (e.g., active validator author)
-    const client = new KovanicaClient(LIVE_RPC_URL);
-    let targetAddress = process.env.KOVANICA_TEST_ADDRESS || process.env.KOVANICA_PRODUCER_ADDRESS;
-    if (!targetAddress) {
-      try {
-        const validators = await client.getValidators({ timeoutMs: 5000 });
-        if (Array.isArray(validators) && validators.length > 0 && validators[0]?.address) {
-          targetAddress = validators[0].address;
-        }
-      } catch {
-        // Fallback to canonical PRO-21 address format
-      }
-    }
-    if (!targetAddress) {
-      targetAddress = "kvnc8d4z00xwk6jz6c4r4rgz5mcdwdjny9thrh3y8f36cpy2rz6emg54rufktdag";
-    }
+    // Resolve an account address for executed balance assertions (e.g., active block author)
+    const targetAddress =
+      process.env.KOVANICA_TEST_ADDRESS ||
+      process.env.KOVANICA_PRODUCER_ADDRESS ||
+      "kvnc8d4z00xwk6jz6c4r4rgz5mcdwdjny9thrh3y8f36cpy2rz6emg54rufktdag";
 
     const page = await newTestPage();
     try {
@@ -233,28 +221,7 @@ describe("Browser Live RPC Node Acceptance (Real Headless Chromium)", { timeout:
       expect(balanceText).toContain("KVNC");
       expect(balanceText).not.toContain("KUNA");
 
-      // 3. Executed rewards call in Method Explorer
-      await methodSelect.selectOption("kovanica_getRewards");
-      await addressInput.fill(targetAddress);
-      await executeBtn.click();
-
-      await expect
-        .poll(
-          async () => {
-            const txt = await responsePre.textContent();
-            return txt?.includes('"rewards_atoms"') && txt?.includes('"rewards_kvnc"');
-          },
-          { timeout: 10000 },
-        )
-        .toBe(true);
-
-      const rewardsText = await responsePre.textContent();
-      expect(rewardsText).toContain('"rewards_atoms"');
-      expect(rewardsText).toContain('"rewards_kvnc"');
-      expect(rewardsText).toContain("KVNC");
-      expect(rewardsText).not.toContain("KUNA");
-
-      // 4. Global currency label and copy check
+      // 3. Global currency label and copy check
       const footerLabel = page.locator('[data-testid="footer-currency-label"]');
       expect(await footerLabel.textContent()).toContain("KVNC (9 decimals)");
       const pageBodyText = await page.locator("body").innerText();

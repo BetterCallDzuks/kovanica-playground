@@ -395,15 +395,15 @@ describe("Playground Allowlisted Methods", () => {
     expect(methodNames).toContain("kovanica_getTransactionReceipt");
     expect(methodNames).toContain("kovanica_getPendingTransactions");
     expect(methodNames).toContain("kovanica_estimateFee");
-    expect(methodNames).toContain("kovanica_getValidators");
-    expect(methodNames).toContain("kovanica_getStake");
-    expect(methodNames).toContain("kovanica_getRewards");
-    expect(methodNames).toContain("kovanica_getLeaderSchedule");
     expect(methodNames).toContain("kovanica_syncStatus");
     expect(methodNames).toContain("kovanica_getMiningInfo");
     expect(methodNames).toContain("kovanica_getDagTips");
 
-    // Strictly excludes write or sensitive methods
+    // Strictly excludes write, sensitive, or obsolete staking methods
+    expect(methodNames).not.toContain("kovanica_getValidators");
+    expect(methodNames).not.toContain("kovanica_getStake");
+    expect(methodNames).not.toContain("kovanica_getRewards");
+    expect(methodNames).not.toContain("kovanica_getLeaderSchedule");
     expect(methodNames).not.toContain("kovanica_sendRawTransaction");
     expect(methodNames).not.toContain("kovanica_submitWork");
     expect(methodNames).not.toContain("kovanica_getWork");
