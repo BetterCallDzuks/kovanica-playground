@@ -44,32 +44,32 @@ Kovanica Playground reflects the established Kovanica design system:
    - Aborts in-flight requests when switching methods or endpoints.
    - Instantly clears stale network and mining diagnostics upon endpoint change, and discards delayed in-flight responses from prior endpoints.
 
-5. **Interactive Developer Studios (`kovanica-sdk v0.10.0`):**
+5. **Interactive Developer Studios (`kovanica-sdk v1.0.1`):**
    - **4-Group Wallet & Contracts Workspace:** Reorganized into four persistent sub-tabs with quick-jump tool rails:
      1. **HD Wallet & Signer:** Ephemeral SLIP-0010 HD Wallet, Native Transfer Signing Console, Universal Tx Auto-Decoder & Air-Gap Envelope (`kvnc-tx:v1:`) Studio, and Mempool Fee-Tier Estimator.
      2. **Contracts & Codegen:** Wasmi Contract Call Builder + Multi-Call Batch Estimator + cURL/SDK Code Exporter + JSON Presets, and Typed Contract Facades Studio across all 7 canonical clients (`NameRegistryClient`, `TokenClient`, `EscrowClient`, `HtlcClient`, `NftClient`, `VaultClient`, `MultisigClient`).
      3. **Storage & Logs:** Storage Slot Deriver Studio (`deriveStorageSlotHex` & `derivePrefixedStorageSlot`), Contract State Bincode Decoder & Live Storage Slot Fetcher (`kovanica_getStorageAt`), Paginated Contract Logs Explorer (`queryContractLogsPaginated`, `parseContractLogCursor`, `formatContractLogCursor`), and Chunked Contract Log History Explorer (`getContractLogHistory`).
      4. **Verification & Diagnostics:** Raw Wire Tx Decoder & Node Capability Probe, Failover RPC Endpoint Probe (`FailoverHttpTransport`), Address Inspector & Transfer Tx Verifier, Transaction Receipt Poller & Log Decoder, JSON-RPC 2.0 Batch Read Runner, Account History & Watch-Only Inspector, Fee Tiers & Multisig Quorum Inspector, and Golden Vector & Consensus Invariant Runner.
    - **Wave A–D, Native AMM & KVP-106 RWA Studio:** Simulates atomic 1-tx RWA creation batches, EIP-1559 base fee transitions, WebAuthn passkeys, scheduler jobs, bridge initialization, AMM swap quotes/batches, and KVP-106 allowlist/dividend compliance.
-   - **KVP-103 Stealth Studio:** Interactive dual-key Ed25519 ECDH stealth workbench powered directly by `kovanica-sdk v0.10.0` (generate/import/mnemonic `st:kvnc:...` meta-addresses, sender one-time derivation, watch-only announcement scanning, one-time spend scalar recovery & RFC 8032 signature self-check).
+   - **KVP-103 Stealth Studio:** Interactive dual-key Ed25519 ECDH stealth workbench powered directly by `kovanica-sdk v1.0.1` (generate/import/mnemonic `st:kvnc:...` meta-addresses, sender one-time derivation, watch-only announcement scanning, one-time spend scalar recovery & RFC 8032 signature self-check).
    - **Inline WS Bincode Log Decoder & Live Block+Receipt Streamer:** Live WebSocket subscription console (`KovanicaWsClient`) with inline Bincode contract event decoding, plus `subscribeNewBlocksWithReceipts` streaming with configurable `maxQueueSize` backpressure cap, receipt status summaries, and `droppedCount` telemetry.
 
 ---
 
 ## Tested SDK Revision & Immutable Resolution
 
-`kovanica-playground` consumes `kovanica-sdk` at the pinned, immutable git revision [`44221f6d755e3b862d6f0faa93567fe93bc9613a`](https://github.com/BetterCallDzuks/kovanica-sdk/commit/44221f6d755e3b862d6f0faa93567fe93bc9613a):
+`kovanica-playground` consumes `kovanica-sdk` at the pinned, immutable git revision [`cdbf8d6a0a1a98711c961513bd0222516f338a6f`](https://github.com/BetterCallDzuks/kovanica-sdk/commit/cdbf8d6a0a1a98711c961513bd0222516f338a6f):
 
-- **Manifest Metadata (`package.json`):** Recorded in `kovanicaSdk.testedRevision` (`44221f6d755e3b862d6f0faa93567fe93bc9613a`) and linked via `"kovanica-sdk": "file:../kovanica-sdk"` in `package.json` and `package-lock.json`.
-- **Automated Verification (`scripts/prepare-sdk.mjs`):** Running `npm run prepare:sdk` (also invoked automatically during `npm run build`) verifies that `../kovanica-sdk` exists, is checked out at the exact pinned 40-character SHA `44221f6d755e3b862d6f0faa93567fe93bc9613a` (never following a moving `main`), and has compiled `dist/index.js`. If `../kovanica-sdk` is on a different branch or dirty, it materializes the pinned revision into `node_modules/kovanica-sdk` from an isolated worktree without modifying the sibling checkout.
-- **CI Enforcement (`.github/workflows/ci.yml` & `tests/methods.test.ts`):** GitHub Actions explicitly checks out `BetterCallDzuks/kovanica-sdk` at `ref: 44221f6d755e3b862d6f0faa93567fe93bc9613a`, and unit tests assert that `package.json`, `.github/workflows/ci.yml`, and the resolved `node_modules/kovanica-sdk` match this SHA.
+- **Manifest Metadata (`package.json`):** Recorded in `kovanicaSdk.testedRevision` (`cdbf8d6a0a1a98711c961513bd0222516f338a6f`) and linked via `"kovanica-sdk": "file:../kovanica-sdk"` in `package.json` and `package-lock.json`.
+- **Automated Verification (`scripts/prepare-sdk.mjs`):** Running `npm run prepare:sdk` (also invoked automatically during `npm run build`) verifies that `../kovanica-sdk` exists, is checked out at the exact pinned 40-character SHA `cdbf8d6a0a1a98711c961513bd0222516f338a6f` (never following a moving `main`), and has compiled `dist/index.js`. If `../kovanica-sdk` is on a different branch or dirty, it materializes the pinned revision into `node_modules/kovanica-sdk` from an isolated worktree without modifying the sibling checkout.
+- **CI Enforcement (`.github/workflows/ci.yml` & `tests/methods.test.ts`):** GitHub Actions explicitly checks out `BetterCallDzuks/kovanica-sdk` at `ref: cdbf8d6a0a1a98711c961513bd0222516f338a6f`, and unit tests assert that `package.json`, `.github/workflows/ci.yml`, and the resolved `node_modules/kovanica-sdk` match this SHA.
 
 ---
 
 ## Local Integration & Build Workflow
 
 ```bash
-# 1. Verify/clone and build ../kovanica-sdk at pinned SHA 44221f6d755e3b862d6f0faa93567fe93bc9613a
+# 1. Verify/clone and build ../kovanica-sdk at pinned SHA cdbf8d6a0a1a98711c961513bd0222516f338a6f
 npm run prepare:sdk
 
 # 2. Install playground dependencies cleanly from lockfile
@@ -143,7 +143,7 @@ In CI or isolated environments, the SDK is checked out at the exact pinned revis
 ```bash
 git clone https://github.com/BetterCallDzuks/kovanica-sdk.git
 cd kovanica-sdk
-git checkout 44221f6d755e3b862d6f0faa93567fe93bc9613a
+git checkout cdbf8d6a0a1a98711c961513bd0222516f338a6f
 npm ci
 npm run build
 
@@ -183,10 +183,10 @@ npm run build
 | Repository | Role |
 | :--- | :--- |
 | **[BetterCallDzuks/kovanica-l1](https://github.com/BetterCallDzuks/kovanica-l1)** | Rust Layer-1 node, Hybrid PoW + GHOSTDAG consensus, Wasmi runtime, RPC, Stratum, Faucet, Indexer, Lightnode & CLI |
-| **[BetterCallDzuks/kovanica-sdk](https://github.com/BetterCallDzuks/kovanica-sdk)** | Official TypeScript SDK (`v0.10.0`) — browser & Node.js client, failover transport, facades, offline codecs, paginated log streamer, air-gap envelopes, Wave A–D / AMM / RWA helpers & WS block+receipt streaming |
+| **[BetterCallDzuks/kovanica-sdk](https://github.com/BetterCallDzuks/kovanica-sdk)** | Official TypeScript SDK (`v1.0.1`) — browser & Node.js client, failover transport, facades, offline codecs, paginated log streamer, air-gap envelopes, Wave A–D / AMM / RWA helpers & WS block+receipt streaming |
 | **[BetterCallDzuks/kovanica-web](https://github.com/BetterCallDzuks/kovanica-web)** | Public site, BlockDAG Explorer, AMM DEX, RWA Portal, Mining Pool, Faucet, API Reference & Pricing (`kovanica.online`) |
 | **[BetterCallDzuks/kovanica-apps](https://github.com/BetterCallDzuks/kovanica-apps)** | Client apps — `wallet-web`, `browser-extension` (MV3), `console-desktop`, `node-desktop`, `desktop`, Android & iOS |
-| **[BetterCallDzuks/kovanica-playground](https://github.com/BetterCallDzuks/kovanica-playground)** | Interactive developer RPC console & `kovanica-sdk v0.10.0` developer studios |
+| **[BetterCallDzuks/kovanica-playground](https://github.com/BetterCallDzuks/kovanica-playground)** | Interactive developer RPC console & `kovanica-sdk v1.0.1` developer studios |
 | **[BetterCallDzuks/Kovanica-Vault](https://github.com/BetterCallDzuks/Kovanica-Vault)** | Interactive Obsidian Vault presentation (Canvases, Bubble Graph, Pitch Deck & Standards Registry) |
 
 ---
